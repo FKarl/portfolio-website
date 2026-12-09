@@ -4,123 +4,59 @@ import * as React from "react"
 import { ChevronDown } from "lucide-react"
 import { useI18n } from "@/lib/i18n-context"
 import { LINKS } from "@/lib/i18n"
-import snapshot from "@/lib/dblp-snapshot.json"
+import { useLens } from "@/lib/lens-context"
+import { usePublications } from "@/lib/publications-context"
+import { getTopicLabel, type Pub, type TopicId } from "@/lib/research-lenses"
 
-interface Pub {
-  key: string
-  title: string
-  authors: string[]
-  venue: string
-  year: number | null
-  type: string
-  url: string
-  /** DBLP record key, present only for entries that came from DBLP. */
-  dblpKey?: string
-}
-
-// Manually curated entries, added when DBLP does not list a paper yet.
-const MANUAL: Pub[] = []
-
-// DBLP's page and XML exports sit behind a bot check that blocks scripted
-// requests, so the list comes from DBLP's public SPARQL endpoint instead.
-const DBLP_PID = "https://dblp.org/pid/239/6427-1"
-const SPARQL_ENDPOINT = "https://sparql.dblp.org/sparql"
-const SPARQL_QUERY = `
-PREFIX dblp: <https://dblp.org/rdf/schema#>
-SELECT ?pub ?title ?year ?type ?venue ?ee
-       (GROUP_CONCAT(CONCAT(STR(?ord), ":", ?aname); separator="|") AS ?authors)
-WHERE {
-  ?pub dblp:authoredBy <${DBLP_PID}> ; dblp:title ?title .
-  OPTIONAL { ?pub dblp:yearOfPublication ?year }
-  OPTIONAL { ?pub dblp:bibtexType ?type }
-  OPTIONAL { ?pub dblp:publishedIn ?venue }
-  OPTIONAL { ?pub dblp:primaryDocumentPage ?ee }
-  ?pub dblp:hasSignature ?sig .
-  ?sig dblp:signatureDblpName ?aname ; dblp:signatureOrdinal ?ord .
-}
-GROUP BY ?pub ?title ?year ?type ?venue ?ee`
-
-type Binding = Record<string, { value: string } | undefined>
-
-function parseDblpSparql(bindings: Binding[]): Pub[] {
-  return bindings.map(b => {
-    const val = (k: string) => b[k]?.value?.trim() ?? ""
-    const dblpKey = val("pub").replace(/^https?:\/\/dblp\.org\/rec\//, "")
-    const title = val("title").replace(/\.$/, "")
-    const venue = val("venue")
-    const bibType = val("type").split("#").pop()?.toLowerCase() ?? ""
-    const authors = val("authors").split("|").filter(Boolean)
-      .map(a => { const i = a.indexOf(":"); return { ord: parseInt(a.slice(0, i)) || 0, name: a.slice(i + 1).replace(/\s+\d+$/, "") } })
-      .sort((x, y) => x.ord - y.ord)
-      .map(a => a.name)
-    let type = "article"
-    if (venue === "CoRR") type = "preprint"
-    else if (bibType === "inproceedings") type = /@|workshop/i.test(venue) ? "workshop" : "conference"
-    else if (bibType === "article") type = "journal"
-    else if (bibType === "phdthesis" || bibType === "mastersthesis") type = "thesis"
-    return { key: dblpKey || title, title, authors, venue: venue === "CoRR" ? "arXiv" : venue, year: parseInt(val("year")) || null, type, url: val("ee") || "#", dblpKey: dblpKey || undefined }
-  })
-}
-
-const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "")
-const byYearDesc = (a: Pub, b: Pub) => (b.year ?? 0) - (a.year ?? 0) || Number(a.type === "preprint") - Number(b.type === "preprint")
-
-function buildList(all: Pub[]): Pub[] {
-  // Hide a preprint when the same title also exists as a published version.
-  const published = new Set(all.filter(p => p.type !== "preprint").map(p => norm(p.title)))
-  const list = all.filter(p => p.type !== "preprint" || !published.has(norm(p.title)))
-  const seen = new Set(all.map(p => norm(p.title)))
-  MANUAL.forEach(p => { if (!seen.has(norm(p.title))) list.push(p) })
-  return list.sort(byYearDesc)
-}
-
-// Baked in at build time by scripts/update-dblp-snapshot.mjs, so the list is
-// part of the static HTML and still shows when the live query fails.
-const SNAPSHOT: Pub[] = buildList(parseDblpSparql(snapshot.bindings as Binding[]))
-
-export async function loadPubs(): Promise<Pub[] | null> {
-  try {
-    const res = await fetch(`${SPARQL_ENDPOINT}?query=${encodeURIComponent(SPARQL_QUERY)}`, { headers: { Accept: "application/sparql-results+json" } })
-    if (!res.ok) throw new Error(`${res.status}`)
-    const all = parseDblpSparql((await res.json()).results.bindings)
-    if (!all.length) throw new Error("empty")
-    return buildList(all)
-  } catch {
-    return null
-  }
-}
-
-// How many of the most recent publications show before "show more".
 const PUB_LIMIT = 5
 const FILTER_ORDER = ["all", "conference", "journal", "workshop", "preprint", "thesis"]
 
 export function Publications() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
+  const { lens, isAll, matches } = useLens()
+  const { pubs, source } = usePublications()
   const p = t.publications
-  const [pubs, setPubs] = React.useState<Pub[]>(SNAPSHOT)
-  const [source, setSource] = React.useState<"loading" | "dblp" | "fallback">("loading")
+
   const [filter, setFilter] = React.useState("all")
   const [expanded, setExpanded] = React.useState(false)
-
-  React.useEffect(() => {
-    loadPubs().then(live => {
-      if (live) { setPubs(live); setSource("dblp") } else setSource("fallback")
-    })
-  }, [])
+  const [openBibKey, setOpenBibKey] = React.useState<string | null>(null)
+  const [copiedKey, setCopiedKey] = React.useState<string | null>(null)
 
   const filtered = filter === "all" ? pubs : pubs.filter(x => x.type === filter)
   const availableFilters = FILTER_ORDER.filter(k => k === "all" || pubs.some(x => x.type === k))
-  const hiddenCount = Math.max(0, filtered.length - PUB_LIMIT)
+  const matchCount = isAll ? filtered.length : filtered.filter(x => matches(x.topics)).length
 
-  // Every publication stays in the HTML (for search engines); the ones past
-  // the limit are only hidden until the list is expanded.
-  const groups: Array<{ year: number | null; items: Array<{ pub: Pub; hidden: boolean }> }> = []
-  filtered.forEach((pub, i) => {
-    const item = { pub, hidden: !expanded && i >= PUB_LIMIT }
-    const last = groups[groups.length - 1]
-    if (last && last.year === pub.year) last.items.push(item)
-    else groups.push({ year: pub.year, items: [item] })
+  // Every publication stays in the static HTML (for search engines and LLMs).
+  // When a topic lens is active, matching papers past the 5-paper fold
+  // automatically surface so the full substory is immediately visible.
+  const entries = filtered.map((pub, i) => {
+    const isMatch = matches(pub.topics)
+    const hidden = !expanded && i >= PUB_LIMIT && (isAll || !isMatch)
+    return { pub, isMatch, hidden }
   })
+
+  const hiddenCount = entries.filter(e => e.hidden).length
+  const shownCount = entries.length - hiddenCount
+
+  const groups: Array<{
+    year: number | null
+    items: Array<{ pub: Pub; isMatch: boolean; hidden: boolean }>
+  }> = []
+  entries.forEach(item => {
+    const last = groups[groups.length - 1]
+    if (last && last.year === item.pub.year) last.items.push(item)
+    else groups.push({ year: item.pub.year, items: [item] })
+  })
+
+  const handleCopyBibtex = (pub: Pub) => {
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(pub.bibtex).catch(() => {})
+    }
+    setCopiedKey(pub.key)
+    window.setTimeout(() => {
+      setCopiedKey(curr => (curr === pub.key ? null : curr))
+    }, 1800)
+  }
 
   const dblpLink = <a href={LINKS.dblp} target="_blank" rel="noopener">DBLP</a>
 
@@ -128,7 +64,15 @@ export function Publications() {
     <section id="publications" className="wrap section pubs">
       <div className="pubs-head">
         <div>
-          <h2 className="h2">{p.title} <span className="pub-count" aria-label={p.total.replace("{total}", String(pubs.length))}>{pubs.length}</span></h2>
+          <h2 className="h2">
+            {p.title}{" "}
+            <span
+              className="pub-count"
+              aria-label={p.total.replace("{total}", String(pubs.length))}
+            >
+              {isAll ? filtered.length : `${matchCount}/${filtered.length}`}
+            </span>
+          </h2>
           <p className="pubs-status" aria-live="polite">
             <span className={`dot${source === "fallback" ? " off" : ""}`} aria-hidden="true" />
             {source !== "fallback" && <span>{p.subtitleA} {dblpLink}{p.subtitleB}</span>}
@@ -154,35 +98,94 @@ export function Publications() {
 
       <div className="pub-list">
         {filtered.length === 0 && <p className="muted">{p.empty}</p>}
-        {groups.map(g => (
-          <div className="year-group" key={g.year ?? "undated"} hidden={g.items.every(it => it.hidden)}>
-            <h3 className="year">{g.year ?? p.undated}</h3>
-            <ul className="year-pubs">
-              {g.items.map(({ pub, hidden }) => (
-                <li className="pub" key={pub.key} hidden={hidden}>
-                  <div className="pub-main">
-                    <h4>{pub.title}</h4>
-                    <p className="pub-authors">{fmtAuthors(pub.authors)}</p>
-                    {pub.venue && <p className="pub-venue">{pub.venue}</p>}
-                    <div className="pub-links">
-                      {pub.url !== "#" && <a href={pub.url} target="_blank" rel="noopener">{p.paper}</a>}
-                      {pub.dblpKey && (
-                        <a href={`https://dblp.org/rec/${pub.dblpKey}.html?view=bibtex`} target="_blank" rel="noopener">{p.bibtex}</a>
-                      )}
-                    </div>
-                  </div>
-                  <span className={`badge${pub.type === "conference" || pub.type === "journal" ? " accent" : ""}`}>
-                    {p.types[pub.type] ?? pub.type}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-        {hiddenCount > 0 && (
+        {groups.map(g => {
+          const allHidden = g.items.every(it => it.hidden)
+          const groupHasMatch = isAll || g.items.some(it => it.isMatch)
+          return (
+            <div className="year-group" key={g.year ?? "undated"} hidden={allHidden}>
+              <h3 className={`year focusable${groupHasMatch ? "" : " is-soft"}`}>
+                {g.year ?? p.undated}
+              </h3>
+              <ul className="year-pubs">
+                {g.items.map(({ pub, isMatch, hidden }) => {
+                  const isOpen = openBibKey === pub.key
+                  return (
+                    <li
+                      className={`pub focusable${!isAll && isMatch ? " is-match-row" : ""}${isMatch ? "" : " is-soft"}`}
+                      key={pub.key}
+                      hidden={hidden}
+                    >
+                      <div className="pub-main">
+                        <h4>{pub.title}</h4>
+                        <p className="pub-authors">{fmtAuthors(pub.authors)}</p>
+                        {pub.venue && <p className="pub-venue">{pub.venue}</p>}
+                        {!isAll && (
+                          <div className="topic-chips">
+                            {pub.topics.map(tid => (
+                              <span
+                                key={tid}
+                                className={`topic-chip${tid === (lens as TopicId) ? " is-lit" : ""}`}
+                              >
+                                {getTopicLabel(tid, lang)}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                        <div className="pub-links">
+                          {pub.url !== "#" && (
+                            <a href={pub.url} target="_blank" rel="noopener">{p.paper}</a>
+                          )}
+                          <button
+                            type="button"
+                            className="pub-link-btn"
+                            aria-expanded={isOpen}
+                            onClick={() => setOpenBibKey(isOpen ? null : pub.key)}
+                          >
+                            {isOpen ? p.hideBibtex : p.bibtex}
+                          </button>
+                          {pub.dblpKey && (
+                            <a
+                              href={`https://dblp.org/rec/${pub.dblpKey}.html?view=bibtex`}
+                              target="_blank"
+                              rel="noopener"
+                            >
+                              {p.dblpRecord}
+                            </a>
+                          )}
+                        </div>
+                        {isOpen && (
+                          <div className="bibtex-box">
+                            <button
+                              type="button"
+                              className="bibtex-copy"
+                              onClick={() => handleCopyBibtex(pub)}
+                            >
+                              {copiedKey === pub.key ? p.copiedBibtex : p.copyBibtex}
+                            </button>
+                            <pre>{pub.bibtex}</pre>
+                          </div>
+                        )}
+                      </div>
+                      <span
+                        className={`badge${pub.type === "conference" || pub.type === "journal" ? " accent" : ""}`}
+                        title={p.types[pub.type] ?? pub.type}
+                      >
+                        {pub.venueShort}
+                      </span>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+          )
+        })}
+
+        {(hiddenCount > 0 || expanded) && filtered.length > PUB_LIMIT && (
           <div className="more-row">
             <span className="more-count">
-              {p.showing.replace("{shown}", String(expanded ? filtered.length : PUB_LIMIT)).replace("{total}", String(filtered.length))}
+              {p.showing
+                .replace("{shown}", String(shownCount))
+                .replace("{total}", String(filtered.length))}
             </span>
             <button
               type="button"

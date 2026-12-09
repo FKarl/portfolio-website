@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-13",
+  "fetchedAt": "2026-12-09",
   "bindings": [
     {
       "pub": {
@@ -66,6 +66,37 @@
     {
       "pub": {
         "type": "uri",
+        "value": "https://dblp.org/rec/journals/tkde/ScherpDKLKMSP26"
+      },
+      "title": {
+        "type": "literal",
+        "value": "Are We Really Making Much Progress in Text Classification? A Comparative Review."
+      },
+      "year": {
+        "datatype": "http://www.w3.org/2001/XMLSchema#gYear",
+        "type": "literal",
+        "value": "2026"
+      },
+      "type": {
+        "type": "uri",
+        "value": "http://purl.org/net/nknouf/ns/bibtex#Article"
+      },
+      "venue": {
+        "type": "literal",
+        "value": "IEEE Trans. Knowl. Data Eng."
+      },
+      "ee": {
+        "type": "uri",
+        "value": "https://doi.org/10.1109/TKDE.2026.3735248"
+      },
+      "authors": {
+        "type": "literal",
+        "value": "8:Lukas Galke Poech|7:Tushar Singhal|6:Tim Meuser|5:Bhakti Khera|4:Bao Xin Lin|3:Fabian Karl 0001|2:Andor Diera|1:Ansgar Scherp"
+      }
+    },
+    {
+      "pub": {
+        "type": "uri",
         "value": "https://dblp.org/rec/conf/emnlp/KarlS25"
       },
       "title": {
@@ -91,7 +122,7 @@
       },
       "authors": {
         "type": "literal",
-        "value": "2:Ansgar Scherp|1:Fabian Karl 0001"
+        "value": "1:Fabian Karl 0001|2:Ansgar Scherp"
       }
     },
     {
@@ -153,7 +184,7 @@
       },
       "authors": {
         "type": "literal",
-        "value": "2:Ansgar Scherp|1:Fabian Karl 0001"
+        "value": "1:Fabian Karl 0001|2:Ansgar Scherp"
       }
     },
     {
@@ -277,7 +308,7 @@
       },
       "authors": {
         "type": "literal",
-        "value": "6:Ansgar Scherp|5:Florian Sihler|4:Fabian Karl 0001|3:Lukas Galke|2:Abdelhalim Hafedh Dahou|1:Andor Diera"
+        "value": "3:Lukas Galke|1:Andor Diera|6:Ansgar Scherp|5:Florian Sihler|4:Fabian Karl 0001|2:Abdelhalim Hafedh Dahou"
       }
     },
     {
@@ -308,7 +339,7 @@
       },
       "authors": {
         "type": "literal",
-        "value": "1:Fabian Karl 0001|2:Ansgar Scherp"
+        "value": "2:Ansgar Scherp|1:Fabian Karl 0001"
       }
     }
   ]

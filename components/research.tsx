@@ -2,15 +2,19 @@
 
 import { useI18n } from "@/lib/i18n-context"
 import { LINKS } from "@/lib/i18n"
+import { LensMark, useLens } from "@/lib/lens-context"
+import { AIDAPT_TOPICS, RESEARCH_THEME_TOPICS } from "@/lib/research-lenses"
 
 export function Research() {
   const { t } = useI18n()
+  const { isAll, matches } = useLens()
   const r = t.research
+  const aidaptMatches = matches(AIDAPT_TOPICS)
 
   return (
     <section id="research" className="tint">
       <div className="wrap section research">
-        <div className="aidapt">
+        <div className={`aidapt focusable${aidaptMatches ? "" : " is-soft"}`}>
           <div className="aidapt-head">
             <p className="kicker">{r.kicker}</p>
             <h2 className="h2">
@@ -23,7 +27,15 @@ export function Research() {
           </div>
           <div className="aidapt-text">
             <p className="lead">{r.lead}</p>
-            <p className="muted" style={{ margin: 0 }}>{r.body}</p>
+            <p className="muted" style={{ margin: 0 }}>
+              {r.bodyBefore}
+              <LensMark topics={["synthetic"]}>{r.bodySynth}</LensMark>
+              {r.bodyMid}
+              <LensMark topics={["retrieval"]}>{r.bodyRet}</LensMark>
+              {r.bodyPreModel}
+              <LensMark topics={["llms"]}>{r.bodyModel}</LensMark>
+              {r.bodyAfter}
+            </p>
             <a className="ulink" href={LINKS.aidapt} target="_blank" rel="noopener">{r.link}</a>
           </div>
           <dl className="facts">
@@ -35,13 +47,22 @@ export function Research() {
             ))}
           </dl>
         </div>
+
         <div className="themes">
-          {r.themes.map(th => (
-            <article className="theme" key={th.title}>
-              <h3>{th.title}</h3>
-              <p>{th.body}</p>
-            </article>
-          ))}
+          {r.themes.map((th, i) => {
+            const topics = RESEARCH_THEME_TOPICS[i] ?? []
+            const isMatch = matches(topics)
+            return (
+              <article
+                className={`theme focusable${!isAll && isMatch ? " is-match" : ""}${isMatch ? "" : " is-soft"}`}
+                key={th.title}
+              >
+                <span className="theme-num" aria-hidden="true">0{i + 1}</span>
+                <h3>{th.title}</h3>
+                <p>{th.body}</p>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>

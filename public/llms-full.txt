@@ -1,0 +1,202 @@
+# Fabian Karl — Complete Research Dossier (llms-full.txt)
+
+Canonical URL: https://www.fkarl.de
+Concise overview: https://www.fkarl.de/llms.txt
+Updated: 2026-12-09
+
+## Identity & Affiliation
+
+- Name: Fabian Karl
+- Role: PhD Researcher in Natural Language Processing
+- Affiliation: Chair of Software Engineering for Business Information Systems (sebis), Prof. Dr. Florian Matthes, Technical University of Munich (TUM)
+- Location: Munich, Germany
+- Languages: German (native), English (fluent)
+- Email: fabian.karl@tum.de
+- ORCID: https://orcid.org/0009-0008-0079-5604
+- DBLP: https://dblp.uni-trier.de/pid/239/6427-1.html
+- Google Scholar: https://scholar.google.com/citations?user=Pv9PEEQAAAAJ
+- GitHub: https://github.com/FKarl
+- LinkedIn: https://www.linkedin.com/in/FKarl
+- X / Twitter: https://x.com/FabiKarl (@FabiKarl)
+- CV (PDF): https://www.fkarl.de/resources/CV_Fabian_Karl.pdf
+
+## Research Mission
+
+Fabian Karl investigates how to make language models work reliably in expert domains where real training data is scarce, private, or expensive to annotate—such as medicine, tax law, and scientific literature. His work spans four interconnected areas:
+
+1. **Synthetic Data**: Grounded generation and validation pipelines that synthesize domain-faithful training and evaluation examples without leaking sensitive data or hallucinating domain rules.
+2. **Retrieval**: Contextual document ranking, bibliographic metadata extraction (CRAWLDoc), and grounded QA / RAG so models answer from verifiable evidence.
+3. **LLMs**: Domain adaptation, continual learning, model compression (distillation, pruning, quantization), and realistic local-compute evaluation of language models.
+4. **Text Classification**: Inductive short-text classifiers and multi-head hierarchical encoder architectures (HYDRA, EMNLP 2025).
+
+## Flagship Funded Project: AIdapt
+
+- Full title: AIdapt — Adapting AI Models to Specialized Domains via Grounded Synthetic Data Generation
+- Role: Project Lead
+- Programme: Software Campus Leadership Accelerator
+- Industry Partner: DATEV eG
+- Funding Agency: German Federal Ministry of Research, Technology and Space (BMFTR)
+- Duration: March 2027 to February 2029
+- Official TUM Project Page: https://www.cs.cit.tum.de/sebis/research/natural-language-processing/adapting-ai-models-to-specialized-domains-via-grounded-synthetic-data-generation-aidapt/
+- Summary: Expert annotation is costly, privacy rules lock real data away, and naively prompted synthetic data hallucinates. AIdapt builds an automated pipeline where generation is grounded in authentic domain documents and terminology, and every generated sample is validated before any model trains on it.
+
+## Education, Experience & Invited Talks
+
+- 2025 – present: PhD Researcher, Technical University of Munich (TUM), sebis chair. Focus: synthetic data, retrieval, and evaluation for clinical and regulated domains.
+- 2024 – 2025: PhD Researcher, Ulm University. Focus: hierarchical text classification (HYDRA, EMNLP 2025) and contextual bibliographic retrieval (CRAWLDoc).
+- 2024: M.Sc. Computer Science, Ulm University (Grade: 1.2). Thesis: "Retrieval Augmented Information Extraction: Enhancing Language Models for Extracting Bibliographic Metadata from Heterogeneous Web Sources with CRAWLDoc."
+- 2023: Invited Talk at Ernst & Young (EY) Germany R&D — "Transformers are Short-Text Classifiers".
+- 2022: B.Sc. Computer Science, Ulm University (Grade: 1.3). Thesis: "Transformers are Short Text Classifiers: A Study of Inductive Short Text Classifiers on Benchmarks and Real-world Datasets."
+
+## Side Projects & Open Source
+
+- **CRAWLDoc Pipeline** (Information Retrieval · IRRJ 2026): Contextual neural document ranking and LLM-based bibliographic metadata extraction from heterogeneous web resources. Paper: https://doi.org/10.54195/IRRJ.23861
+- **Efficient Inferencing** (Model Compression): Distillation, pruning, and quantization of small language models benchmarked across server CPUs, laptops, and edge devices. Code: https://github.com/FKarl/Efficient-Inferencing
+- **Graph-MLP Sampling** (Graph ML): Empirical comparison of thirteen sampling strategies for Graph-MLP across six standard benchmarks. Code: https://github.com/FKarl/Graph-MLP-Sampling
+- **German Party Manifestos** (Topic Modeling): Semi-automatic topic modeling and blind statement evaluation of German party manifestos with LDA, HDP, and BERT. Live demo: https://www.tadl.fkarl.de/
+
+## Publications & BibTeX (8 entries, deduplicated from DBLP)
+
+### Are We Really Making Much Progress in Text Classification? A Comparative Review (2026)
+- Authors: Ansgar Scherp, Andor Diera, Fabian Karl, Bao Xin Lin, Bhakti Khera, Tim Meuser, Tushar Singhal, Lukas Galke Poech
+- Venue: IEEE Trans. Knowl. Data Eng.
+- Type: journal
+- Topics: Text Classification
+- URL / DOI: https://doi.org/10.1109/TKDE.2026.3735248
+- DBLP Key: journals/tkde/ScherpDKLKMSP26
+
+```bibtex
+@article{scherp2026really,
+  title={Are We Really Making Much Progress in Text Classification? A Comparative Review},
+  author={Scherp, Ansgar and Diera, Andor and Karl, Fabian and Lin, Bao Xin and Khera, Bhakti and Meuser, Tim and Singhal, Tushar and Poech, Lukas Galke},
+  journal={IEEE Trans. Knowl. Data Eng.},
+  year={2026},
+  doi={10.1109/TKDE.2026.3735248}
+}
+```
+
+### CRAWLDoc: A System for Contextual Ranking and Bibliographic Metadata Extraction from Web Resources (2026)
+- Authors: Fabian Karl, Ansgar Scherp
+- Venue: Information Retrieval Research Journal (IRRJ)
+- Type: journal
+- Topics: Retrieval
+- URL / DOI: https://doi.org/10.54195/IRRJ.23861
+- DBLP Key: journals/irrj/KarlS26
+
+```bibtex
+@article{karl2026crawldoc,
+  title={CRAWLDoc: A System for Contextual Ranking and Bibliographic Metadata Extraction from Web Resources},
+  author={Karl, Fabian and Scherp, Ansgar},
+  journal={Information Retrieval Research Journal (IRRJ)},
+  year={2026},
+  doi={10.54195/IRRJ.23861}
+}
+```
+
+### sebis at ArchEHR-QA 2026: How Much Can You Do Locally? Evaluating Grounded EHR QA on a Single Notebook (2026)
+- Authors: Ibrahim Ebrar Yurt, Fabian Karl, Tejaswi Choppa, Florian Matthes
+- Venue: arXiv preprint (ArchEHR-QA 2026 Shared Task)
+- Type: preprint
+- Topics: Synthetic Data, Retrieval, LLMs, Text Classification
+- URL / DOI: https://doi.org/10.48550/ARXIV.2603.13962
+- DBLP Key: journals/corr/abs-2603-13962
+
+```bibtex
+@article{yurt2026sebis,
+  title={sebis at ArchEHR-QA 2026: How Much Can You Do Locally? Evaluating Grounded EHR QA on a Single Notebook},
+  author={Yurt, Ibrahim Ebrar and Karl, Fabian and Choppa, Tejaswi and Matthes, Florian},
+  journal={arXiv preprint (ArchEHR-QA 2026 Shared Task)},
+  year={2026},
+  doi={10.48550/ARXIV.2603.13962}
+}
+```
+
+### CRAWLDoc: A Dataset for Robust Ranking of Bibliographic Documents (2025)
+- Authors: Fabian Karl, Ansgar Scherp
+- Venue: SCOLIA Workshop @ ECIR 2025 (CEUR-WS Vol. 4022)
+- Type: workshop
+- Topics: Retrieval
+- URL / DOI: https://ceur-ws.org/Vol-4022/paper-04.pdf
+- DBLP Key: conf/scolia/KarlS25
+
+```bibtex
+@inproceedings{karl2025crawldoc,
+  title={CRAWLDoc: A Dataset for Robust Ranking of Bibliographic Documents},
+  author={Karl, Fabian and Scherp, Ansgar},
+  booktitle={SCOLIA Workshop @ ECIR 2025 (CEUR-WS Vol. 4022)},
+  year={2025},
+  url={https://ceur-ws.org/Vol-4022/paper-04.pdf}
+}
+```
+
+### Efficient Continual Learning for Small Language Models with a Discrete Key-Value Bottleneck (2025)
+- Authors: Andor Diera, Lukas Galke, Fabian Karl, Ansgar Scherp
+- Venue: ICNLSP 2025 (ACL Anthology)
+- Type: conference
+- Topics: Synthetic Data, LLMs, Text Classification
+- URL / DOI: https://aclanthology.org/2025.icnlsp-1.17/
+- DBLP Key: conf/icnlsp/DieraG0S25
+
+```bibtex
+@inproceedings{diera2025efficient,
+  title={Efficient Continual Learning for Small Language Models with a Discrete Key-Value Bottleneck},
+  author={Diera, Andor and Galke, Lukas and Karl, Fabian and Scherp, Ansgar},
+  booktitle={ICNLSP 2025 (ACL Anthology)},
+  year={2025},
+  url={https://aclanthology.org/2025.icnlsp-1.17/}
+}
+```
+
+### HYDRA: A Multi-Head Encoder-only Architecture for Hierarchical Text Classification (2025)
+- Authors: Fabian Karl, Ansgar Scherp
+- Venue: EMNLP 2025 (Main Conference)
+- Type: conference
+- Topics: Text Classification, LLMs
+- URL / DOI: https://doi.org/10.18653/V1/2025.EMNLP-MAIN.472
+- DBLP Key: conf/emnlp/KarlS25
+
+```bibtex
+@inproceedings{karl2025hydra,
+  title={HYDRA: A Multi-Head Encoder-only Architecture for Hierarchical Text Classification},
+  author={Karl, Fabian and Scherp, Ansgar},
+  booktitle={EMNLP 2025 (Main Conference)},
+  year={2025},
+  doi={10.18653/V1/2025.EMNLP-MAIN.472}
+}
+```
+
+### GenCodeSearchNet: A Benchmark Test Suite for Evaluating Generalization in Programming Language Understanding (2023)
+- Authors: Andor Diera, Abdelhalim Hafedh Dahou, Lukas Galke, Fabian Karl, Florian Sihler, Ansgar Scherp
+- Venue: GenBench Workshop @ EMNLP 2023
+- Type: workshop
+- Topics: Retrieval, LLMs
+- URL / DOI: https://doi.org/10.18653/v1/2023.genbench-1.2
+- DBLP Key: journals/corr/abs-2311-09707
+
+```bibtex
+@inproceedings{diera2023gencodesearchnet,
+  title={GenCodeSearchNet: A Benchmark Test Suite for Evaluating Generalization in Programming Language Understanding},
+  author={Diera, Andor and Dahou, Abdelhalim Hafedh and Galke, Lukas and Karl, Fabian and Sihler, Florian and Scherp, Ansgar},
+  booktitle={GenBench Workshop @ EMNLP 2023},
+  year={2023},
+  doi={10.18653/v1/2023.genbench-1.2}
+}
+```
+
+### Transformers are Short-Text Classifiers (2023)
+- Authors: Fabian Karl, Ansgar Scherp
+- Venue: CD-MAKE 2023 (Springer LNCS)
+- Type: conference
+- Topics: LLMs, Text Classification
+- URL / DOI: https://doi.org/10.1007/978-3-031-40837-3_7
+- DBLP Key: conf/cdmake/KarlS23
+
+```bibtex
+@inproceedings{karl2023transformers,
+  title={Transformers are Short-Text Classifiers},
+  author={Karl, Fabian and Scherp, Ansgar},
+  booktitle={CD-MAKE 2023 (Springer LNCS)},
+  year={2023},
+  doi={10.1007/978-3-031-40837-3_7}
+}
+```
