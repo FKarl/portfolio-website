@@ -39,6 +39,8 @@ export interface I18nContent {
   }
   focus: {
     label: string
+    allTopics: string
+    clear: string
     hint: string
     paperSingular: string
     paperPlural: string
@@ -130,6 +132,8 @@ const en: I18nContent = {
   },
   focus: {
     label: "Focus",
+    allTopics: "All topics",
+    clear: "Reset focus to all topics",
     hint: "Pick a topic to highlight its substory across the page",
     paperSingular: "paper",
     paperPlural: "papers",
@@ -281,6 +285,8 @@ const de: I18nContent = {
   },
   focus: {
     label: "Fokus",
+    allTopics: "Alle Themen",
+    clear: "Fokus auf alle Themen zurücksetzen",
     hint: "Wähle ein Thema, um passende Inhalte auf der Seite hervorzuheben",
     paperSingular: "Publikation",
     paperPlural: "Publikationen",
