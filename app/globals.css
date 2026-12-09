@@ -417,6 +417,8 @@ section[id], footer[id] { scroll-margin-top: 68px; }
   padding-block: clamp(32px, 4.5vw, 52px) clamp(56px, 7vw, 88px);
 }
 .hero-text { display: flex; flex-direction: column; gap: clamp(18px, 2.2vw, 28px); min-width: 0; }
+.hero-intro-row { display: flex; align-items: center; gap: 14px; }
+.hero-avatar-mobile { display: none; }
 .hero-kicker { margin: 0; color: var(--ink-3); font-size: 16px; }
 .hero h1 {
   margin: 0;
@@ -472,9 +474,23 @@ section[id], footer[id] { scroll-margin-top: 68px; }
   .hero { grid-template-columns: minmax(0, 1fr); align-items: start; }
   .hero-photo { max-width: 340px; }
 }
+@media (max-width: 680px) {
+  .hero { padding-block: 24px 44px; gap: 24px; }
+  .hero-avatar-mobile {
+    display: block;
+    width: 72px;
+    height: 72px;
+    flex: 0 0 72px;
+    border-radius: 14px;
+    object-fit: cover;
+    object-position: 50% 22%;
+    border: 1px solid var(--rule-2);
+  }
+  .hero-kicker { font-size: 15px; line-height: 1.4; }
+  .hero-photo { display: none; }
+}
 @media (max-width: 480px) {
   .hero-profiles { gap: 0 14px; font-size: 15.5px; }
-  .hero-photo { max-width: 280px; }
 }
 
 /* ---- Research ---- */
