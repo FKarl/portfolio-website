@@ -1,4 +1,5 @@
 import { SiteHeader } from "@/components/site-header"
+import { FocusBar } from "@/components/focus-bar"
 import { Hero } from "@/components/hero"
 import { Research } from "@/components/research"
 import { Publications } from "@/components/publications"
@@ -10,6 +11,7 @@ export default function Home() {
   return (
     <>
       <SiteHeader />
+      <FocusBar />
       <main>
         <Hero />
         <Research />

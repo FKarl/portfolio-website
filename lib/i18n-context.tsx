@@ -21,8 +21,13 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
   React.useEffect(() => {
     const stored = localStorage.getItem("lang-fk-v2") as Lang | null
     const browser = (navigator.language || "en").slice(0, 2) as Lang
-    const initial: Lang = stored || (["en", "de"].includes(browser) ? browser : "en")
+    const initial: Lang = stored && (stored === "en" || stored === "de")
+      ? stored
+      : browser === "de"
+        ? "de"
+        : "en"
     setLangState(initial)
+    document.documentElement.lang = initial
   }, [])
 
   const setLang = React.useCallback((l: Lang) => {

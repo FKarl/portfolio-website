@@ -1,6 +1,27 @@
-# All crawlers are welcome, including search engines and AI assistants.
+# All search engines and AI assistants are welcome to crawl and cite this site.
 User-agent: *
 Allow: /
 
-# A plain-text summary of this site for language models: https://www.fkarl.de/llms.txt
+# Explicit welcome for major LLM & AI search crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Plain-text summaries optimized for language models and agents:
+# - Concise overview: https://www.fkarl.de/llms.txt
+# - Complete dossier with BibTeX: https://www.fkarl.de/llms-full.txt
 Sitemap: https://www.fkarl.de/sitemap.xml
