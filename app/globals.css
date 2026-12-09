@@ -113,7 +113,8 @@ section[id], footer[id] { scroll-margin-top: 68px; }
   .nav-links { display: none; }
   .mobile-nav {
     display: flex;
-    gap: 16px;
+    justify-content: space-between;
+    gap: 10px;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
@@ -121,7 +122,7 @@ section[id], footer[id] { scroll-margin-top: 68px; }
     padding-bottom: 2px;
     border-top: 1px solid var(--rule-2);
     margin-top: 6px;
-    font-size: 14.5px;
+    font-size: 13.5px;
   }
   .mobile-nav::-webkit-scrollbar { display: none; }
   .mobile-nav a { color: var(--ink-2); padding-block: 6px; white-space: nowrap; font-weight: 500; }
@@ -140,12 +141,14 @@ section[id], footer[id] { scroll-margin-top: 68px; }
   transition: background-color .2s ease, border-color .2s ease;
 }
 .focus-bar-inner {
+  padding-block: 10px;
+}
+.focus-desktop {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px 20px;
-  padding-block: 10px;
 }
 .focus-controls {
   display: flex;
@@ -204,12 +207,160 @@ section[id], footer[id] { scroll-margin-top: 68px; }
 }
 .focus-summary strong { color: var(--accent); font-weight: 600; }
 
+/* Compact one-line mobile Focus dropdown (<= 680px) */
+.focus-mobile { display: none; }
+
 @media (max-width: 960px) {
   .focus-summary { display: none; }
 }
-@media (max-width: 480px) {
-  .focus-label { display: none; }
-  .focus-pill { font-size: 13px; padding: 5px 11px; }
+@media (max-width: 680px) {
+  .focus-bar-inner { padding-block: 7px; }
+  .focus-desktop { display: none; }
+  .focus-mobile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .focus-mobile-label {
+    font-family: var(--font-mono-stack);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    flex: 0 0 auto;
+  }
+  .focus-dropdown-anchor {
+    position: relative;
+    flex: 0 0 auto;
+  }
+  .focus-trigger {
+    appearance: none;
+    border: 1px solid var(--rule);
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    padding: 5px 10px 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    line-height: 1.3;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: border-color .16s ease, background-color .16s ease, color .16s ease;
+  }
+  .focus-trigger.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+  :root[data-theme="dark"] .focus-trigger.is-active {
+    color: #071b20;
+  }
+  .focus-trigger-chevron {
+    flex: 0 0 auto;
+    transition: transform .16s ease;
+  }
+  .focus-trigger-chevron.is-open {
+    transform: rotate(180deg);
+  }
+  .focus-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 60;
+    min-width: 224px;
+    list-style: none;
+    margin: 0;
+    padding: 6px;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: var(--r);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .focus-menu-item {
+    width: 100%;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 10px;
+    border-radius: var(--r-sm);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+  }
+  .focus-menu-item:hover {
+    background: var(--tint);
+  }
+  .focus-menu-item.is-selected {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .focus-menu-check {
+    width: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 14px;
+  }
+  .focus-menu-text {
+    flex: 1 1 auto;
+    white-space: nowrap;
+  }
+  .focus-menu-count {
+    font-family: var(--font-mono-stack);
+    font-size: 11px;
+    color: var(--ink-3);
+  }
+  .focus-menu-item.is-selected .focus-menu-count {
+    color: var(--accent);
+  }
+  .focus-mobile-meta {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .focus-mobile-count {
+    font-family: var(--font-mono-stack);
+    font-size: 11px;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .focus-clear-btn {
+    appearance: none;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--ink-2);
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex: 0 0 auto;
+    padding: 0;
+  }
+  .focus-clear-btn:hover { border-color: var(--accent); color: var(--accent); }
+}
+@media (max-width: 370px) {
+  .focus-mobile-label { display: none; }
 }
 
 /* ---- Inline Translucent Highlighting & Gentle Softening ---- */
@@ -266,6 +417,8 @@ section[id], footer[id] { scroll-margin-top: 68px; }
   padding-block: clamp(32px, 4.5vw, 52px) clamp(56px, 7vw, 88px);
 }
 .hero-text { display: flex; flex-direction: column; gap: clamp(18px, 2.2vw, 28px); min-width: 0; }
+.hero-intro-row { display: flex; align-items: center; gap: 14px; }
+.hero-avatar-mobile { display: none; }
 .hero-kicker { margin: 0; color: var(--ink-3); font-size: 16px; }
 .hero h1 {
   margin: 0;
@@ -321,9 +474,23 @@ section[id], footer[id] { scroll-margin-top: 68px; }
   .hero { grid-template-columns: minmax(0, 1fr); align-items: start; }
   .hero-photo { max-width: 340px; }
 }
+@media (max-width: 680px) {
+  .hero { padding-block: 24px 44px; gap: 24px; }
+  .hero-avatar-mobile {
+    display: block;
+    width: 72px;
+    height: 72px;
+    flex: 0 0 72px;
+    border-radius: 14px;
+    object-fit: cover;
+    object-position: 50% 22%;
+    border: 1px solid var(--rule-2);
+  }
+  .hero-kicker { font-size: 15px; line-height: 1.4; }
+  .hero-photo { display: none; }
+}
 @media (max-width: 480px) {
   .hero-profiles { gap: 0 14px; font-size: 15.5px; }
-  .hero-photo { max-width: 280px; }
 }
 
 /* ---- Research ---- */

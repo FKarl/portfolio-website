@@ -11,7 +11,17 @@ export function Hero() {
   return (
     <section id="top" className="wrap hero">
       <div className="hero-text">
-        <p className="hero-kicker">{h.kicker}</p>
+        <div className="hero-intro-row">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="hero-avatar-mobile"
+            src="/assets/hero/portrait.jpg"
+            alt={h.photoAlt}
+            width={160}
+            height={160}
+          />
+          <p className="hero-kicker">{h.kicker}</p>
+        </div>
         <h1>
           {h.h1Before}
           <LensMark topics={["llms"]}>{h.h1Llm}</LensMark>
